@@ -45,7 +45,7 @@
     "@rollup/rollup-win32-x64-msvc": "^4.52.5"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "24.x"
   },
   "keywords": [
     "real-estate",
