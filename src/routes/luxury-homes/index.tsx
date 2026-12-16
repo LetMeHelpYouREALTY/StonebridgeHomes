@@ -16,9 +16,9 @@ const overOneMillion = sb.priceBands.slice(3).reduce((n, b) => n + b.count, 0);
 
 /** Highest-priced Stonebridge listings seen in the MLS feed, with the dates they were observed. */
 const LUXURY_EXAMPLES = [
-  { address: '779 Bolide Street', price: 2_900_000, beds: 4, sqft: 3_255, neighborhood: 'Summerlin Village 24, Parcel 1', seen: 'July 2026' },
-  { address: '12439 Sky Bluff Court', price: 2_787_750, beds: 3, sqft: 4_017, neighborhood: 'Scots Pine', seen: 'July 2026' },
-  { address: '12556 Lilac Trail Avenue', price: 2_695_000, neighborhood: 'Stonebridge', seen: 'July 2026' },
+  { address: '12448 Claymore Highland Avenue', price: 2_999_000, beds: 4, sqft: 3_029, neighborhood: 'Stonebridge', seen: 'December 2026' },
+  { address: '12439 Sky Bluff Court', price: 2_587_750, beds: 3, sqft: 4_017, neighborhood: 'Scots Pine', seen: 'December 2026' },
+  { address: '779 Bolide Street', price: 2_575_000, beds: 4, sqft: 3_255, neighborhood: 'Summerlin Village 24, Parcel 1', seen: 'December 2026' },
 ];
 
 const faqs = [
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: 'What is the most expensive home in Stonebridge?',
-    a: 'Recent asking prices have topped out just under $3 million. In July 2026, 779 Bolide Street listed at $2,900,000 (4 bedrooms, 3,255 sq ft) and a 4,017 sq ft Scots Pine home at 12439 Sky Bluff Court listed at $2,787,750. Confirm current status on the live feed; these are reference points, not active offers.',
+    a: 'Asking prices top out just under $3 million. In December 2026, 12448 Claymore Highland Avenue was listed at $2,999,000 (4 bedrooms, 3,029 sq ft), a 4,017 sq ft Scots Pine home at 12439 Sky Bluff Court at $2,587,750 after a $200,000 reduction, and 779 Bolide Street at $2,575,000. Confirm current status on the live feed; these are reference points, not active offers.',
   },
   {
     q: 'Which builders built the luxury homes in Stonebridge?',
@@ -105,7 +105,7 @@ export default component$(() => {
                   {i < LUXURY_EXAMPLES.length - 1 ? ', ' : ''}
                 </span>
               ))}
-              , all listed in July 2026. Status changes; the live feed below is authoritative.
+              , all asking prices in December 2026. Status changes; the live feed below is authoritative.
             </p>
           </div>
         </div>

@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: 'What is the cheapest home in Stonebridge?',
-    a: `The lowest-priced listings are the two-bedroom Cromwell plans in Heritage at Stonebridge. On ${STONEBRIDGE_MARKET.asOf}, ${EXAMPLE_LISTINGS[2].address.split(',')[0]} was listed at ${money(EXAMPLE_LISTINGS[2].price)} and ${EXAMPLE_LISTINGS[0].address.split(',')[0]} at ${money(EXAMPLE_LISTINGS[0].price)}. Outside Heritage, entry prices start around $750,000.`,
+    a: `The lowest-priced listings are the two-bedroom Cromwell plans in Heritage at Stonebridge. On ${STONEBRIDGE_MARKET.asOf}, ${EXAMPLE_LISTINGS[2].address.split(',')[0]} was listed at ${money(EXAMPLE_LISTINGS[2].price)} and ${EXAMPLE_LISTINGS[0].address.split(',')[0]} at ${money(EXAMPLE_LISTINGS[0].price)}. Outside Heritage, entry prices start in the high $600,000s.`,
   },
   {
     q: 'How do I see a Stonebridge home that is behind a gate?',
@@ -65,32 +65,32 @@ export default component$(() => {
               </thead>
               <tbody>
                 <tr>
-                  <td>$500K to $600K</td>
+                  <td>{sb.priceBands[0].band}</td>
                   <td>{sb.priceBands[0].count}</td>
                   <td>Two-bedroom Cromwell plans in Heritage at Stonebridge, 1,232 to 1,422 sq ft, single story</td>
                 </tr>
                 <tr>
-                  <td>$600K to $750K</td>
+                  <td>{sb.priceBands[1].band}</td>
                   <td>{sb.priceBands[1].count}</td>
                   <td>Stirling plans in Heritage, 1,747 to 2,236 sq ft</td>
                 </tr>
                 <tr>
-                  <td>$750K to $1M</td>
+                  <td>{sb.priceBands[2].band}</td>
                   <td>{sb.priceBands[2].count}</td>
                   <td>Evander plans in Heritage and the smaller KB Home, Lennar, and Pulte neighborhoods</td>
                 </tr>
                 <tr>
-                  <td>$1M to $1.5M</td>
+                  <td>{sb.priceBands[3].band}</td>
                   <td>{sb.priceBands[3].count}</td>
                   <td>Larger two-story plans from Lennar, Pulte, Woodside, and Richmond American</td>
                 </tr>
                 <tr>
-                  <td>$1.5M to $2M</td>
+                  <td>{sb.priceBands[4].band}</td>
                   <td>{sb.priceBands[4].count}</td>
                   <td>Toll Brothers and Richmond American plans on view lots</td>
                 </tr>
                 <tr>
-                  <td>$2M to $3M</td>
+                  <td>{sb.priceBands[5].band}</td>
                   <td>{sb.priceBands[5].count}</td>
                   <td>Scots Pine and Toll Brothers homes near 4,000 sq ft on the elevated west edge</td>
                 </tr>

@@ -7,18 +7,18 @@ import { SITE_ORIGIN } from '~/lib/site';
  * told every page changed on every deploy.
  */
 export const ROUTES = [
-  { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: '2026-11-03' },
-  { path: '/homes-for-sale', priority: '0.9', changefreq: 'daily', lastmod: '2026-11-03' },
-  { path: '/luxury-homes', priority: '0.9', changefreq: 'weekly', lastmod: '2026-11-11' },
-  { path: '/prices', priority: '0.9', changefreq: 'weekly', lastmod: '2026-11-03' },
+  { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: '2026-12-16' },
+  { path: '/homes-for-sale', priority: '0.9', changefreq: 'daily', lastmod: '2026-12-16' },
+  { path: '/luxury-homes', priority: '0.9', changefreq: 'weekly', lastmod: '2026-12-16' },
+  { path: '/prices', priority: '0.9', changefreq: 'weekly', lastmod: '2026-12-16' },
   { path: '/floor-plans', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-03' },
   { path: '/neighborhoods', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-03' },
-  { path: '/heritage-at-stonebridge', priority: '0.9', changefreq: 'weekly', lastmod: '2026-11-03' },
+  { path: '/heritage-at-stonebridge', priority: '0.9', changefreq: 'weekly', lastmod: '2026-12-16' },
   { path: '/stonebridge-park', priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-03' },
   { path: '/stonebridge-las-vegas', priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-03' },
   { path: '/community', priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-03' },
   { path: '/faq', priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-03' },
-  { path: '/home-value', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-03' },
+  { path: '/home-value', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-16' },
   { path: '/contact', priority: '0.6', changefreq: 'yearly', lastmod: '2026-11-03' },
 ];
 

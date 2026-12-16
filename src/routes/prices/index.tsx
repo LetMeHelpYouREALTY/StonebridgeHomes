@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'Do Stonebridge homes sell for asking price?',
-    a: `Close to it. Stonebridge sales closed at ${sb.pctOfOriginalList}% of original list price on average, and Heritage sales at ${hb.pctOfOriginalList}%. Over the last six months, about one in five Stonebridge sales and one in three Heritage sales closed at or above the final asking price.`,
+    a: `Close to it. Stonebridge sales closed at ${sb.pctOfOriginalList}% of original list price on average, and Heritage sales at ${hb.pctOfOriginalList}%. Over the last six months, ${sb.pctAtOrOverAsk}% of Stonebridge sales and ${hb.pctAtOrOverAsk}% of Heritage sales closed at or above the final asking price.`,
   },
   {
     q: 'What is the price per square foot in Stonebridge?',
@@ -127,9 +127,9 @@ export default component$(() => {
               whether the backyard and flooring were finished by the builder or the owner.
             </p>
             <p>
-              Reference points from {sb.asOf}: {EXAMPLE_LISTINGS[0].address.split(',')[0]} at {money(EXAMPLE_LISTINGS[0].price)}{' '}
-              ({EXAMPLE_LISTINGS[0].sqft?.toLocaleString()} sq ft, Heritage) and {EXAMPLE_LISTINGS[1].address.split(',')[0]} at{' '}
-              {money(EXAMPLE_LISTINGS[1].price)} (entry-gated Stonebridge).
+              Reference points: {EXAMPLE_LISTINGS[0].address.split(',')[0]} at {money(EXAMPLE_LISTINGS[0].price)}{' '}
+              ({EXAMPLE_LISTINGS[0].sqft?.toLocaleString()} sq ft, Heritage, under contract in November) and{' '}
+              {EXAMPLE_LISTINGS[1].address.split(',')[0]} at {money(EXAMPLE_LISTINGS[1].price)} ({EXAMPLE_LISTINGS[1].sqft?.toLocaleString()} sq ft, listed {EXAMPLE_LISTINGS[1].listed}).
             </p>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default component$(() => {
 });
 
 export const head = pageHead({
-  title: `Stonebridge Summerlin Price Guide: Median Sold ${money(sb.medianSold)} | Nov 2026`,
+  title: `Stonebridge Summerlin Price Guide: Median Sold ${money(sb.medianSold)} | Dec 2026`,
   description: `Stonebridge Summerlin prices from MLS closed sales: median ${money(sb.medianSold)} village-wide, ${money(hb.medianSold)} in 55+ Heritage at Stonebridge, ${sb.medianDaysToSell} median days to sell, ${sb.pctOfOriginalList}% of list. Price bands, HOA fees, taxes, and what moves an offer.`,
   path: '/prices',
 });
