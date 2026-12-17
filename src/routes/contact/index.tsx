@@ -1,48 +1,10 @@
 import { component$ } from '@builder.io/qwik';
-import { Form, routeAction$ } from '@builder.io/qwik-city';
 import type { DocumentHead } from '@builder.io/qwik-city';
-import {
-  CONTACT_ERROR_MESSAGE,
-  getFollowUpBossApiKey,
-  sendFollowUpBossEvent,
-  validateContactPayload,
-  type ContactFormPayload,
-} from '~/lib/follow-up-boss';
 
-export const useContactAction = routeAction$(async (values, event) => {
-  const payload = values as ContactFormPayload;
-  const fallbackSourceUrl =
-    event.request.headers.get('referer') ?? `${event.url.origin}/contact`;
-  const validation = validateContactPayload(payload, fallbackSourceUrl);
-
-  if (!validation.ok) {
-    return event.fail(validation.status, {
-      success: false,
-      message: validation.error,
-    });
-  }
-
-  const apiKey = getFollowUpBossApiKey(event.env);
-  const result = await sendFollowUpBossEvent(validation.data, { apiKey });
-
-  if (!result.ok) {
-    const message =
-      result.status === 503 ? result.error : CONTACT_ERROR_MESSAGE;
-    return event.fail(result.status, {
-      success: false,
-      message,
-    });
-  }
-
-  return {
-    success: true,
-    message: 'Thank you for your message! We will get back to you soon.',
-  };
-});
+const CALENDLY_URL =
+  'https://calendly.com/drjanduffy/15min?hide_gdpr_banner=1&utm_source=stonebridge-homes.vercel.app&utm_medium=inline&utm_campaign=contact';
 
 export default component$(() => {
-  const contactAction = useContactAction();
-
   return (
     <div class="min-h-screen bg-heritage-light">
       <div class="hero-section">
@@ -104,114 +66,22 @@ export default component$(() => {
               </div>
             </div>
 
-            {/* Contact Form */}
+            {/* Booking embed: this page is prerendered, so a form POST here returns 405 */}
             <div>
-              <h2 class="text-3xl font-bold mb-6 text-heritage-primary">Send a Message</h2>
+              <h2 class="text-3xl font-bold mb-6 text-heritage-primary">Book a Call</h2>
               <div class="heritage-card p-6">
-                {contactAction.value?.success && (
-                  <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                    {contactAction.value.message}
-                  </div>
-                )}
-
-                {contactAction.value?.failed && (
-                  <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4" role="alert">
-                    {contactAction.value.message}
-                  </div>
-                )}
-                
-                <Form action={contactAction} class="space-y-4">
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">
-                        First Name
-                      </label>
-                      <input
-                        type="text"
-                        id="firstName"
-                        name="firstName"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-heritage-primary"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">
-                        Last Name
-                      </label>
-                      <input
-                        type="text"
-                        id="lastName"
-                        name="lastName"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-heritage-primary"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-heritage-primary"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-heritage-primary"
-                    />
-                  </div>
-
-                  <div>
-                    <label for="interest" class="block text-sm font-medium text-gray-700 mb-1">
-                      I'm interested in:
-                    </label>
-                    <select
-                      id="interest"
-                      name="interest"
-                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-heritage-primary"
-                    >
-                      <option value="">Select an option</option>
-                      <option value="buying">Buying a Home</option>
-                      <option value="selling">Selling a Home</option>
-                      <option value="community">Learning about the Community</option>
-                      <option value="investment">Real Estate Investment</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-heritage-primary"
-                      placeholder="Tell us about your real estate needs..."
-                    ></textarea>
-                  </div>
-
-                  <button
-                    type="submit"
-                    class="w-full heritage-button"
-                    disabled={contactAction.isRunning}
-                  >
-                    {contactAction.isRunning ? 'Sending...' : 'Send Message'}
-                  </button>
-                </Form>
+                <iframe
+                  src={`${CALENDLY_URL}&embed_type=Inline&embed_domain=stonebridge-homes.vercel.app`}
+                  title="Book a 15-minute call with Dr. Jan Duffy"
+                  width="100%"
+                  height="760"
+                  loading="lazy"
+                />
+                <p class="mt-4 text-sm">
+                  <a href={CALENDLY_URL} class="text-heritage-primary hover:text-heritage-secondary">
+                    Open the booking calendar in its own page
+                  </a>
+                </p>
               </div>
             </div>
           </div>
