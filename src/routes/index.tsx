@@ -12,6 +12,8 @@ import { EXAMPLE_LISTINGS, HERITAGE_MARKET, NEIGHBORHOODS, SITE_FAQS, STONEBRIDG
 import { money, pageHead } from '~/lib/seo';
 import { AGENT, AREA, SITE_ORIGIN, abs } from '~/lib/site';
 
+const overOneMillion = STONEBRIDGE_MARKET.priceBands.slice(3).reduce((n, b) => n + b.count, 0);
+
 const placeSchema = {
   '@context': 'https://schema.org',
   '@type': 'Place',
@@ -156,7 +158,7 @@ export default component$(() => {
             <p class="eyebrow">Over $1 million</p>
             <h3 class="mt-2 text-2xl font-bold">Luxury homes in Stonebridge</h3>
             <p class="mt-3 text-base text-stone-ink/80">
-              Fifteen listings above $1M on the elevated west side: Toll Brothers, Scots Pine, and Skye Knoll homes to
+              {overOneMillion} listings above $1M on the elevated west side: Toll Brothers, Scots Pine, and Skye Knoll homes to
               about 4,500 sq ft, several near $3M.
             </p>
             </div>
