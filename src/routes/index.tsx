@@ -232,7 +232,7 @@ export default component$(() => {
 
       <CtaBand
         heading="Ready to walk a Stonebridge home?"
-        body="Pick a showing time or a 15-minute call. Gate registration and the HOA file are handled before you arrive."
+        body="Pick a showing time. Gate registration and the HOA file are handled before you arrive."
         primaryLabel="Book a showing"
         campaign="home"
       />

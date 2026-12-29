@@ -1,13 +1,13 @@
 import { component$ } from '@builder.io/qwik';
-import { calendlyUrl } from '~/lib/site';
+import { SITE_ORIGIN, calendlyUrl } from '~/lib/site';
 
 /**
- * Inline Calendly booking widget. The script is loaded once in the document
- * head; Calendly upgrades every `.calendly-inline-widget` it finds on load.
+ * Inline booking calendar for the 15-minute call. A plain iframe, so it needs
+ * no script. The page is prerendered, so a form POST here would return 405.
  */
 export const CalendlyInline = component$<{ campaign: string; heading?: string }>(
   ({ campaign, heading = 'Pick a time with Dr. Jan Duffy' }) => {
-    const url = calendlyUrl(campaign);
+    const callUrl = calendlyUrl(campaign, '15min');
     return (
       <section class="section bg-white" aria-labelledby="calendly-heading">
         <div class="container-max">
@@ -16,16 +16,26 @@ export const CalendlyInline = component$<{ campaign: string; heading?: string }>
             {heading}
           </h2>
           <p class="mt-3 max-w-2xl text-lg text-stone-ink/80">
-            Choose a showing or a 15-minute call. You get a confirmation by email and text right away.
-          </p>
-          <div class="mt-8 overflow-hidden rounded-xl border border-stone-dune">
-            <div class="calendly-inline-widget" data-url={url} style="min-width:320px;height:760px" />
-          </div>
-          <noscript>
-            <a href={url} rel="noopener" class="btn-primary mt-4">
-              Open the booking calendar
+            Choose a 15-minute call below. Already have a home in mind?{' '}
+            <a href={calendlyUrl(campaign)} rel="noopener" class="font-semibold text-stone-rock underline">
+              Book a showing instead
             </a>
-          </noscript>
+            .
+          </p>
+          <div class="mt-8 overflow-hidden border border-stone-dune">
+            <iframe
+              src={`${callUrl}&embed_type=Inline&embed_domain=${new URL(SITE_ORIGIN).hostname}`}
+              title="Book a 15-minute call with Dr. Jan Duffy"
+              width="100%"
+              height="760"
+              loading="lazy"
+            />
+          </div>
+          <p class="mt-4 text-sm">
+            <a href={callUrl} rel="noopener" class="font-semibold text-stone-rock underline">
+              Open the booking calendar in its own page
+            </a>
+          </p>
         </div>
       </section>
     );

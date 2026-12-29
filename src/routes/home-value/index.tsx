@@ -93,6 +93,7 @@ export default component$(() => {
         body="No obligation, no automated follow-up sequence. One sheet, one conversation."
         primaryLabel="Book a pricing call"
         campaign="home-value"
+        event="15min"
       />
     </>
   );

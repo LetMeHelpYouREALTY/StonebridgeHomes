@@ -1,11 +1,19 @@
 import { component$ } from '@builder.io/qwik';
-import { AGENT, calendlyUrl } from '~/lib/site';
+import { AGENT, type CalendlyEvent, calendlyUrl } from '~/lib/site';
 
-type Props = { heading: string; body: string; primaryLabel?: string; primaryHref?: string; campaign?: string };
+type Props = {
+  heading: string;
+  body: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  campaign?: string;
+  /** Which Calendly calendar the button opens. Must match the label. */
+  event?: CalendlyEvent;
+};
 
 export const CtaBand = component$<Props>(
-  ({ heading, body, primaryLabel = 'Book a showing', primaryHref, campaign = 'cta' }) => {
-    const href = primaryHref ?? calendlyUrl(campaign);
+  ({ heading, body, primaryLabel = 'Book a showing', primaryHref, campaign = 'cta', event = 'showing' }) => {
+    const href = primaryHref ?? calendlyUrl(campaign, event);
     return (
       <section class="bg-stone-slate text-white">
         <div class="container-max flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">

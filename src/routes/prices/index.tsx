@@ -187,6 +187,7 @@ export default component$(() => {
         body="Book a 15-minute call with the plan or address. You get the last five closed sales with days on market and concessions, usually the same day."
         primaryLabel="Book a comp-sheet call"
         campaign="prices"
+        event="15min"
       />
     </>
   );

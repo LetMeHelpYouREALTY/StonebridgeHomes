@@ -90,6 +90,7 @@ export default component$(() => {
         body="Tell Dr. Duffy your budget, single-story or two, and whether a staffed gate matters. You get a shortlist of two or three neighborhoods with recent sold prices."
         primaryLabel="Book a 15-minute call"
         campaign="neighborhoods"
+        event="15min"
       />
     </>
   );

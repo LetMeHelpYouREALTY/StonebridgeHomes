@@ -64,6 +64,7 @@ export default component$(() => {
         body="Text it, or book a 15-minute call. Short questions get short answers, usually within the hour during business hours."
         primaryLabel="Book a quick call"
         campaign="faq"
+        event="15min"
       />
     </>
   );

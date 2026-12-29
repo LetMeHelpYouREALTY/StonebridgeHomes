@@ -21,7 +21,7 @@ export default component$(() => {
       <PageHero
         eyebrow="Stonebridge · Summerlin West"
         title="Talk with Dr. Jan Duffy"
-        intro="Book a showing or a call below, or call and text directly. Every booking lands on Dr. Duffy's own calendar, not a call center."
+        intro="Book a 15-minute call or a showing below, or call and text directly. Every booking lands on Dr. Duffy's own calendar, not a call center."
         image="two-story-contemporary"
         imageAlt="Contemporary two-story home with a courtyard entry and mountain views on a clear morning"
       >
@@ -51,7 +51,7 @@ export default component$(() => {
               </li>
               <li>
                 <a href={calendlyUrl('contact-card')} rel="noopener" class="font-semibold text-stone-rock">
-                  Booking calendar
+                  Book a showing
                 </a>
               </li>
               <li>

@@ -137,6 +137,7 @@ export default component$(() => {
         body="Dr. Duffy works with buyers relocating from California and out of state. Ask for the relocation packet: commute times, utility averages, and the move-in checklist."
         primaryLabel="Book a relocation call"
         campaign="community"
+        event="15min"
       />
     </>
   );

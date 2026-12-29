@@ -20,7 +20,7 @@ export const AGENT = {
    */
   phoneDisplay: '(702) 500-1955',
   phoneTel: '+17025001955',
-  calendly: 'https://calendly.com/drjanduffy/showing',
+  calendly: 'https://calendly.com/drjanduffy',
   realScoutPortal: 'https://drjanduffy.realscout.com/',
   realScoutAgentEncodedId: 'QWdlbnQtMjI1MDUw',
   /** Verified third-party rating shown on the site; re-check the date when updating. */
@@ -76,8 +76,11 @@ export const FOOTER_LINKS = [
   { href: '/sitemap.xml', label: 'Sitemap' },
 ];
 
+/** `showing` is a 30-minute visit at the property; `15min` is a 15-minute call. */
+export type CalendlyEvent = 'showing' | '15min';
+
 /** Calendly booking link tagged with the page that sent the visitor. */
-export const calendlyUrl = (campaign: string) =>
-  `${AGENT.calendly}?hide_gdpr_banner=1&utm_source=stonebridgelasvegashomes.com&utm_medium=site&utm_campaign=${campaign}`;
+export const calendlyUrl = (campaign: string, event: CalendlyEvent = 'showing') =>
+  `${AGENT.calendly}/${event}?hide_gdpr_banner=1&utm_source=stonebridgelasvegashomes.com&utm_medium=site&utm_campaign=${campaign}`;
 
 export const abs = (path: string) => `${SITE_ORIGIN}${path === '/' ? '' : path}`;
