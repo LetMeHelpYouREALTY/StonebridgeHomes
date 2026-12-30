@@ -42,7 +42,7 @@ export default {
           status: "Available",
           images: ["/images/homes/hs-003-1.jpg", "/images/homes/hs-003-2.jpg"],
           features: ["Master Suite", "Walk-in Closets", "Formal Dining", "Bonus Room"],
-          description: "Spacious family home with premium upgrades and stunning valley views."
+          description: "Spacious 5-bedroom home with premium upgrades and stunning valley views."
         },
         {
           id: "hs-004",

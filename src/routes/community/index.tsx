@@ -72,7 +72,7 @@ export default component$(() => {
                 { icon: '🎾', title: 'Tennis Courts', description: 'Professional tennis courts for residents and guests' },
                 { icon: '🔒', title: 'Gated Security', description: '24/7 security with controlled access for peace of mind' },
                 { icon: '🚶‍♀️', title: 'Walking Trails', description: 'Scenic walking trails throughout the community' },
-                { icon: '🌳', title: 'Parks & Recreation', description: 'Beautiful parks and recreational areas for families' },
+                { icon: '🌳', title: 'Parks & Recreation', description: 'Beautiful parks and recreational areas' },
                 { icon: '🏛️', title: 'Community Clubhouse', description: 'Elegant clubhouse for events and community gatherings' }
               ].map((amenity) => (
                 <div key={amenity.title} class="heritage-card p-6 text-center">

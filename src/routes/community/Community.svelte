@@ -87,10 +87,6 @@
       <h2>Lifestyle & Location</h2>
       <div class="lifestyle-grid">
         <div class="lifestyle-item">
-          <h3>Demographics</h3>
-          <p>{lifestyle.demographics}</p>
-        </div>
-        <div class="lifestyle-item">
           <h3>Pet Friendly</h3>
           <p>{lifestyle.petFriendly ? 'Yes' : 'No'}</p>
         </div>

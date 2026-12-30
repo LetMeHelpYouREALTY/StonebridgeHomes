@@ -53,9 +53,8 @@ export default {
         ]
       },
       lifestyle: {
-        demographics: "Families, professionals, and retirees",
         petFriendly: true,
-        schools: "Excellent-rated schools in the Clark County School District",
+        schools: "Clark County School District schools (check zoning with CCSD)",
         shopping: "5 minutes to Downtown Summerlin",
         dining: "Diverse dining options within 10 minutes",
         recreation: "Close to Red Rock Canyon and multiple golf courses"
