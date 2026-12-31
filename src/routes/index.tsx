@@ -116,7 +116,7 @@ export default component$(() => {
           <h2 class="text-3xl font-bold text-center mb-12 text-heritage-primary">
             Community Overview
           </h2>
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="text-center">
               <div class="text-4xl font-bold text-heritage-primary mb-2">847</div>
               <div class="text-lg text-gray-600">Total Homes</div>
@@ -128,10 +128,6 @@ export default component$(() => {
             <div class="text-center">
               <div class="text-4xl font-bold text-heritage-primary mb-2">2015-2023</div>
               <div class="text-lg text-gray-600">Year Built</div>
-            </div>
-            <div class="text-center">
-              <div class="text-4xl font-bold text-heritage-primary mb-2">10/10</div>
-              <div class="text-lg text-gray-600">Overall Rating</div>
             </div>
           </div>
         </div>
