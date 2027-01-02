@@ -5,7 +5,7 @@ This guide will help you set up Cloudflare for maximum SEO performance and optim
 ## 📋 Prerequisites
 
 - Cloudflare account with API access
-- API Token: `006a036208c6527a48175ccf9393d794509e3`
+- API Token: `<set-outside-git>`
 - Domain: `searchforhomesinhenderson.com`
 - Wrangler CLI installed: `npm install -g wrangler`
 

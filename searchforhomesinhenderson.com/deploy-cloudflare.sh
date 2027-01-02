@@ -6,7 +6,8 @@
 echo "🚀 Deploying Cloudflare configuration for SEO optimization..."
 
 # Set Cloudflare API token
-export CLOUDFLARE_API_TOKEN="006a036208c6527a48175ccf9393d794509e3"
+: "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in your shell first}"
+export CLOUDFLARE_API_TOKEN
 
 # Login to Cloudflare (if not already logged in)
 echo "🔐 Logging into Cloudflare..."
